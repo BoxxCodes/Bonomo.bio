@@ -42,6 +42,9 @@ function build() {
     const l = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "css/console.css" });
     document.head.append(l);
   }
+  if (!document.querySelector('link[href="css/term-minimal.css"]')) {
+    document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "css/term-minimal.css" }));
+  }
 }
 
 export async function open() {

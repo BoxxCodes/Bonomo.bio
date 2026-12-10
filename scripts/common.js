@@ -13,7 +13,27 @@
 
   /* ---------- título da aba digitando ---------- */
   function animateTitle(text) {
-    document.title = text;
+    let i = 0;
+    const tick = () => {
+      i = (i % text.length) + 1;
+      document.title = text.slice(0, i) + (i < text.length ? "_" : "");
+      setTimeout(tick, i === text.length ? 1800 : text[i - 1] === " " ? 260 : 180);
+    };
+    tick();
+  }
+
+  /* ---------- letras do BOXCODES ondulando no hover ---------- */
+  function setupBrandWave() {
+    $$(".brand span").forEach((span) => {
+      const node = [...span.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!node) return;
+      const word = node.textContent.trim();
+      const wrap = document.createElement("span");
+      wrap.className = "brand__word";
+      wrap.setAttribute("aria-label", word);
+      wrap.innerHTML = [...word].map((c, i) => `<i aria-hidden="true" style="--i:${i}">${c}</i>`).join("");
+      node.replaceWith(wrap);
+    });
   }
 
   /* ---------- relógio do HUD ---------- */
@@ -51,7 +71,7 @@
 
   /* ---------- modal About (créditos e licença da BoxCodes) ---------- */
   const ABOUT_HTML = `
-    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="about-title">
+    <div class="panel glass" role="dialog" aria-modal="true" aria-labelledby="about-title">
       <div class="panel__bar">
         <span><b id="about-title">ABOUT.txt</b> — boxcodes/license</span>
         <button class="x-btn" data-close aria-label="Fechar"><i data-icon="x"></i></button>
@@ -207,6 +227,7 @@
     setupRain();
     setupTilt();
     setupYear();
+    setupBrandWave();
     setupEmbedded();
   });
 })();
