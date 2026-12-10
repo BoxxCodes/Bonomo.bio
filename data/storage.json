@@ -1,0 +1,19 @@
+{
+  "sections": [
+    {
+      "title": "~/storage",
+      "tag": "/cfg",
+      "files": [
+        {
+          "name": "bonomo.cfg",
+          "desc": "CFG · configuração pessoal do CS2",
+          "icon": "file",
+          "download": "assets/files/bonomo.cfg",
+          "filename": "bonomo.cfg",
+          "link": "assets/files/bonomo.txt",
+          "linkLabel": "View"
+        }
+      ]
+    }
+  ]
+}

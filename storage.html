@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arquivos do Bonomo: configs de CS2.">
+  <meta name="theme-color" content="#000000">
+  <title>Bonomo · Storage</title>
+
+  <link rel="icon" href="assets/svg/BoxCodes/boxcodes.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/storage.css">
+  <link rel="stylesheet" href="css/minimal.css">
+
+  <script src="scripts/icons.js" defer></script>
+  <script src="scripts/common.js" defer></script>
+  <script type="module" src="scripts/ascii/fx.js"></script>
+  <script type="module" src="scripts/live.js"></script>
+</head>
+<body data-title="Bonomo · Storage">
+
+  <div class="bg" aria-hidden="true">
+    <video autoplay loop muted playsinline disablepictureinpicture preload="auto">
+      <source src="assets/backgrounds/wallpaper.webm" type="video/webm">
+    </video>
+  </div>
+
+  <header class="hud">
+    <div class="hud__left">
+      <a href="index.html" class="btn" aria-label="Voltar">
+        <i data-icon="arrow-left"></i><span class="btn__label">Back</span>
+      </a>
+    </div>
+    <div class="hud__clock" data-clock></div>
+    <div class="hud__right">
+      <a href="index.html" class="brand" aria-label="BoxCodes — início">
+        <img src="assets/svg/BoxCodes/boxcodes.svg" alt="">
+      </a>
+      <button class="btn" data-about>
+        <i data-icon="circle-help"></i><span class="btn__label">About</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page__inner">
+
+      <div class="page-head">
+        <div>
+          <h1 data-text="My Storage">My Storage</h1>
+          <p>Arquivos para baixar</p>
+        </div>
+      </div>
+
+      <div class="stack" data-render="storage" aria-busy="true"><p class="loading">&gt; carregando arquivos<span class="caret">_</span></p></div>
+
+      <footer class="footer">
+        <span>&copy; <span data-year>2026</span> BoxCodes</span>
+        <span>WebBio 2.1.0</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

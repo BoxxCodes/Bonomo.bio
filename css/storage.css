@@ -1,0 +1,52 @@
+/* ==========================================================================
+   storage.css — página "My Storage"
+   ========================================================================== */
+
+.stack .panel + .panel { margin-top: 18px; }
+.file__actions .btn .ic { width: 16px; height: 16px; }
+
+.files { display: grid; gap: 8px; }
+
+.file {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s, background 0.2s;
+}
+.file:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.05); }
+
+.file__icon { width: 34px; height: 34px; filter: grayscale(1) brightness(1.4); }
+.file__info { min-width: 0; }
+.file__info h3 { margin: 0; font-size: 14px; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file__info p { margin: 2px 0 0; font-size: 11px; letter-spacing: 0.1em; color: var(--grey-2); text-transform: uppercase; }
+.file__actions { display: flex; gap: 8px; }
+
+@media (max-width: 640px) {
+  .file { grid-template-columns: auto 1fr; }
+  .file__actions { grid-column: 1 / -1; }
+  .file__actions .btn { flex: 1; justify-content: center; width: auto; padding: 0 14px; }
+  .page-head ascii-art { display: none; }
+}
+
+/* ---------------- popup de visualização ---------------- */
+.viewer { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.viewer .viewer__win { width: min(920px, 100%); min-width: 0; height: min(78vh, 760px); max-height: none; }
+.viewer--video .viewer__win { width: min(1100px, 100%); height: auto; }
+.viewer .panel__bar { height: 44px; }
+.viewer__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer__meta { color: var(--grey-2); }
+.viewer__tools { display: flex; align-items: center; gap: 6px; flex: none; }
+.viewer__tools .btn--icon { width: 30px; height: 30px; }
+.viewer__tools [hidden] { display: none; }
+.viewer [data-tip]::after { bottom: auto; top: calc(100% + 8px); }
+
+.viewer__body { flex: 1; min-height: 0; overflow: auto; background: #020202; }
+.viewer--video .viewer__body { overflow: hidden; aspect-ratio: 16 / 9; }
+.viewer__body iframe { display: block; width: 100%; height: 100%; border: 0; }
+.viewer__body .loading { padding: 24px; }
+.viewer__body .loading a { color: var(--white); text-decoration: underline; }
+
+.viewer__code { display: flex; margin: 0; padding: 14px 0; font: 13px/1.6 var(--mono); color: var(--grey-4); min-width: max-content; }
+.viewer__ln { flex: none; padding: 0 14px 0 18px; text-align: right; color: var(--grey-1); border-right: 1px solid var(--line); user-select: none; white-space: pre; }
+.viewer__code code { padding: 0 20px 0 16px; white-space: pre; tab-size: 4; }

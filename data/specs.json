@@ -1,0 +1,181 @@
+{
+  "showBench": true,
+  "sections": [
+    {
+      "title": "HARDWARE",
+      "tag": ".sys",
+      "meta": "8C/16T · 32GB",
+      "wide": true,
+      "items": [
+        {
+          "k": "CPU",
+          "v": "AMD Ryzen 7 5800X"
+        },
+        {
+          "k": "GPU",
+          "v": "ROG RTX 3080"
+        },
+        {
+          "k": "Motherboard",
+          "v": "ASRock X570 Steel Legend"
+        },
+        {
+          "k": "RAM",
+          "v": "32 GB (2×16) XPG D60G"
+        },
+        {
+          "k": "Storage",
+          "v": "SSD Kingston 1TB"
+        },
+        {
+          "k": "",
+          "v": "HD 1TB"
+        },
+        {
+          "k": "PSU",
+          "v": "Corsair CX750F RGB"
+        },
+        {
+          "k": "Water Cooler",
+          "v": "Corsair H150 360mm"
+        },
+        {
+          "k": "Case",
+          "v": "Redragon Wideload Lite"
+        },
+        {
+          "k": "OS",
+          "v": "Windows 11 Pro"
+        }
+      ]
+    },
+    {
+      "title": "PERIPHERALS",
+      "tag": ".cfg",
+      "meta": "I/O",
+      "wide": false,
+      "items": [
+        {
+          "k": "Monitor",
+          "v": "Samsung Odyssey G40 · 240Hz"
+        },
+        {
+          "k": "Keyboard",
+          "v": "HyperX Alloy Origins"
+        },
+        {
+          "k": "Mouse",
+          "v": "Logitech G Pro X2 Superstrike"
+        },
+        {
+          "k": "Mousepad",
+          "v": "Razer Gigantus V2"
+        },
+        {
+          "k": "Headset",
+          "v": "HyperX Cloud II Core Wireless"
+        }
+      ]
+    },
+    {
+      "title": "CS2",
+      "tag": "/input",
+      "meta": "convars",
+      "wide": false,
+      "items": [
+        {
+          "k": "Sensitivity",
+          "v": "1.9"
+        },
+        {
+          "k": "DPI",
+          "v": "400"
+        },
+        {
+          "k": "fps_max",
+          "v": "999"
+        },
+        {
+          "k": "Viewmodel FOV",
+          "v": "68"
+        },
+        {
+          "k": "Viewmodel Offset",
+          "v": "X 2.5 · Y 0 · Z -1.5"
+        },
+        {
+          "k": "Viewmodel Preset",
+          "v": "2"
+        }
+      ]
+    },
+    {
+      "title": "CS2",
+      "tag": "/video.txt",
+      "meta": "1280×960 · 4:3",
+      "wide": true,
+      "items": [
+        {
+          "k": "Aspect Ratio",
+          "v": "4:3"
+        },
+        {
+          "k": "Resolution",
+          "v": "1280×960"
+        },
+        {
+          "k": "Refresh Rate",
+          "v": "240Hz"
+        },
+        {
+          "k": "Boost Player Contrast",
+          "v": "Disabled"
+        },
+        {
+          "k": "MSAA",
+          "v": "4x MSAA"
+        },
+        {
+          "k": "Global Shadow Quality",
+          "v": "Low"
+        },
+        {
+          "k": "Dynamic Shadows",
+          "v": "All"
+        },
+        {
+          "k": "Model / Texture Detail",
+          "v": "Low"
+        },
+        {
+          "k": "Texture Filtering",
+          "v": "Bilinear"
+        },
+        {
+          "k": "Shader Detail",
+          "v": "Low"
+        },
+        {
+          "k": "Particle Detail",
+          "v": "Low"
+        },
+        {
+          "k": "Ambient Occlusion",
+          "v": "Disabled"
+        },
+        {
+          "k": "HDR",
+          "v": "Quality"
+        },
+        {
+          "k": "FidelityFX Super Resolution",
+          "v": "Disabled"
+        },
+        {
+          "k": "NVIDIA Reflex",
+          "v": "Enabled + Boost"
+        }
+      ]
+    }
+  ]
+}

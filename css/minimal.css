@@ -1,0 +1,216 @@
+/* ==========================================================================
+   minimal.css — camada minimalista (carregada por último no perfil, specs e storage)
+   Tira o ruído visual do tema base: sem scanlines, glitch, colchetes, listras
+   e animações de "hacker". Sans-serif limpa, cantos suaves, hover discreto.
+   Para voltar ao visual antigo, basta remover o <link> deste arquivo.
+   ========================================================================== */
+
+:root {
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: var(--sans);
+  --radius: 12px;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --panel: rgba(12, 12, 12, 0.72);
+}
+
+body { font: 400 14px/1.6 var(--sans); color: var(--grey-4); }
+
+/* ---------------- fundo: só o vídeo, escuro e calmo ---------------- */
+.bg video { filter: grayscale(1) brightness(0.35); opacity: 0.5; }
+.bg::before { display: none; }
+.bg::after { background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%); }
+
+/* ---------------- topo ---------------- */
+.hud { border-bottom: 0; background: transparent; backdrop-filter: none; }
+.brand span { letter-spacing: 0.08em; font-weight: 600; }
+.brand small { display: none; }
+.brand:hover img { transform: none; opacity: 0.8; }
+.hud__clock { font: 500 12px var(--sans); letter-spacing: 0.04em; color: var(--grey-2); }
+
+.btn {
+  height: 34px; padding: 0 12px;
+  border-color: var(--line); border-radius: 99px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--white); border-color: var(--line-strong); transform: none; }
+.btn:hover img { filter: grayscale(1) brightness(1.6); }
+.btn--icon { width: 34px; padding: 0; }
+
+/* ---------------- painéis ---------------- */
+.panel {
+  border-radius: var(--radius);
+  border-color: var(--line);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.panel::before, .panel::after { display: none; }
+.panel__bar {
+  height: auto; padding: 14px 20px 0;
+  border-bottom: 0; background: none;
+  font-size: 12px; letter-spacing: 0.02em; text-transform: none;
+}
+.panel__bar b { font-weight: 600; }
+.panel__dots { display: none; }
+.panel__body { padding: 20px; }
+
+/* sem glitch */
+.glitch::before, .glitch::after { display: none; }
+
+/* ---------------- tooltip e modal ---------------- */
+[data-tip]::after { border-radius: 6px; background: rgba(20, 20, 20, 0.95); color: var(--white); border: 1px solid var(--line-strong); font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
+.modal { background: rgba(0, 0, 0, 0.6); }
+.modal .panel__bar { padding-bottom: 6px; }
+
+/* ---------------- páginas internas ---------------- */
+.page-head h1 { font: 700 clamp(28px, 4.5vw, 40px)/1.1 var(--sans); letter-spacing: -0.02em; }
+.page-head p { font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--grey-2); }
+.footer { font-size: 12px; letter-spacing: 0; text-transform: none; }
+.loading { font-family: var(--sans); letter-spacing: 0; }
+
+/* ==========================================================================
+   Perfil
+   ========================================================================== */
+
+/* tela de entrada: a mesma abertura (logo ASCII, pulso, log, barra), em traço fino */
+.gate__logo {
+  margin: 0 0 6px;
+  font: 400 clamp(11px, 2.2vw, 22px)/1.15 var(--mono);
+  letter-spacing: 0;
+  text-shadow: none;
+  animation: logo-breathe 4s ease-in-out infinite;
+}
+@keyframes logo-breathe { 50% { opacity: 0.7; } }
+.gate__pulse .ascii-layer { color: var(--grey-1); }
+.gate__cta {
+  padding: 0; background: none; box-shadow: none; transform: none;
+  font: 500 12px var(--mono); letter-spacing: 0.4em; color: var(--grey-4);
+}
+.gate__cta span { color: var(--grey-2); }
+.gate:hover .gate__cta { transform: none; box-shadow: none; color: var(--white); }
+.gate__hint { font-size: 11px; color: var(--grey-2); }
+.gate__log { font-family: var(--mono); }
+.gate.is-loading .gate__log { padding: 0; background: none; border: 0; box-shadow: none; color: var(--grey-3); font-size: 11px; }
+.gate__log li b { font-weight: 500; }
+.gate__bar { height: 2px; padding: 0; border: 0; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.gate__bar span { background: var(--white); border-radius: 99px; }
+
+/* cartão */
+.card { width: min(560px, 100%); }
+.card > .panel__bar { display: none; } /* barra "root@…" e selo de sync */
+body.is-revealed .card { animation: card-fade 0.6s var(--ease) 0.05s forwards; }
+@keyframes card-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.card .panel__body { padding: 28px; }
+
+.id { gap: 18px; }
+.avatar { width: 96px; height: 96px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.avatar img { border-radius: 50%; filter: none; }
+.avatar:hover img { filter: none; }
+.avatar__scan { display: none; }
+.avatar::after { /* status: bolinha no canto em vez do selo */
+  content: ""; left: auto; right: 4px; bottom: 4px;
+  width: 14px; height: 14px; padding: 0; border-radius: 50%;
+  border: 3px solid #0c0c0c; background: var(--grey-1);
+}
+.avatar[data-status="online"]::after, .avatar[data-status="in-game"]::after { background: #3ddc84; }
+.avatar[data-status="away"]::after { background: #f5b301; }
+.avatar[data-status="busy"]::after { background: #f04747; }
+
+.id__name { margin: 0 0 2px; font: 700 clamp(28px, 5vw, 36px)/1.1 var(--sans); letter-spacing: -0.02em; }
+.id__status { margin-bottom: 10px; font-size: 13px; text-transform: none; }
+.id__status .dot { display: none; }
+
+.badges { gap: 6px; }
+.badge { width: 28px; height: 28px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.05); }
+.badge img { width: 16px; height: 16px; filter: none; opacity: 0.9; }
+.badge:hover { background: rgba(255, 255, 255, 0.1); }
+
+.quote { margin: 20px 0; padding: 0; border: 0; background: none; font-size: 14px; font-style: normal; color: var(--grey-3); }
+
+/* links */
+.links { gap: 8px; }
+.tile {
+  grid-template-columns: auto 1fr auto; gap: 12px;
+  height: 48px; padding: 0 14px;
+  border-color: var(--line); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.tile::before { display: none; }
+.tile__idx { display: none; }
+.tile__label { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.tile__go { color: var(--grey-2); }
+.tile img { filter: grayscale(1) brightness(1.8); opacity: 0.85; }
+.tile:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--line-strong); transform: none; }
+.tile:hover .tile__label, .tile:hover .tile__go { color: var(--white); }
+.tile:hover .tile__ic { color: var(--white); }
+.tile:hover img { filter: grayscale(1) brightness(1.8); opacity: 1; }
+.tile:hover .tile__go { transform: translateX(2px); }
+
+/* player */
+.player { margin-top: 16px; grid-template-columns: 64px 1fr; padding: 10px; border-radius: 12px; border-color: var(--line); background: rgba(255, 255, 255, 0.03); }
+.player__art { width: 64px; height: 64px; border: 0; border-radius: 8px; }
+.player.is-playing .player__art { animation: none; }
+.player__eq { display: none; }
+#song-name { font-size: 13px; font-weight: 600; }
+#artist-name { font-size: 12px; letter-spacing: 0; }
+.player__time { font-family: var(--sans); font-size: 11px; }
+.ctrl { width: 34px; height: 34px; }
+
+/* contador de visitas no canto superior direito do cartão */
+.card__views {
+  position: absolute; top: 16px; right: 18px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--grey-3);
+}
+.card__views .ic { width: 14px; height: 14px; }
+.card__views b { color: var(--white); font-weight: 600; }
+.card__views[data-tip]::after { left: auto; right: 0; transform: translateY(4px); }
+.card__views[data-tip]:hover::after { transform: none; }
+
+/* menu */
+.menu { border-left-color: var(--line); background: rgba(10, 10, 10, 0.97); }
+.menu__head { border-bottom: 0; font-size: 13px; letter-spacing: 0.02em; }
+.menu__list a { border-radius: 10px; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.menu__list a span { display: none; }
+.menu__list a:hover { background: rgba(255, 255, 255, 0.07); color: var(--white); }
+.menu__list a:hover img { filter: grayscale(1) brightness(1.5); }
+.menu__foot { border-top: 0; font-size: 12px; letter-spacing: 0; }
+
+/* ==========================================================================
+   My Specs
+   ========================================================================== */
+.grid { gap: 14px; }
+.kv > div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.kv > div:last-child { border-bottom: 0; }
+.kv > div:hover { background: none; }
+.kv dt { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--grey-3); }
+.kv dd { font-size: 13px; font-weight: 500; }
+.kv dd::before { border: 0; }
+
+.score { border-radius: 10px; border-color: var(--line); }
+.score header b { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.score__n { font: 700 34px/1 var(--sans); letter-spacing: -0.02em; }
+.score__bar { display: none; }
+.score__ref { font-size: 11px; letter-spacing: 0; text-transform: none; }
+.score--total { border-color: var(--line-strong); }
+.bench.is-shown { animation: card-fade 0.4s var(--ease) both; }
+.fps__k b { font-weight: 600; letter-spacing: 0.04em; }
+.fps__track { height: 6px; }
+.fps__fill { background: var(--white); }
+.bench__src { border-top: 1px solid var(--line); }
+
+/* ==========================================================================
+   My Storage
+   ========================================================================== */
+.file { border-radius: 10px; }
+.file__icon { width: 28px; height: 28px; opacity: 0.8; }
+
+/* ajustes finos */
+.file__info p { font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--grey-3); }
+.fps__head b, .fps__head span { letter-spacing: 0; }
+.player__time { white-space: nowrap; }
+@media (max-width: 520px) {
+  .card .panel__body { padding: 22px 16px; }
+  .player__row { flex-wrap: wrap; }
+}
