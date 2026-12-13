@@ -421,6 +421,13 @@
     steamPromise.then((st) => { applySteam(st); watchSteam(st); });
 
     const player = setupPlayer();
+    // ?preview=1: pré-visualização dentro do painel — sem tela de entrada, sem som, sem navegação
+    if (new URLSearchParams(location.search).has("preview")) {
+      $("#gate")?.remove();
+      document.body.classList.add("is-revealed");
+      steamPromise.then((st) => { $("#name").textContent = st.name; });
+      return;
+    }
     setupGate(steamPromise, player);
     setupOwnerTap();
     setupSubpages();

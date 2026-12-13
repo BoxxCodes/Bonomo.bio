@@ -270,17 +270,23 @@ body.is-revealed .card { animation: card-fade 0.6s var(--ease) 0.05s forwards; }
 html, body { overflow-x: clip; }
 
 .menu.glass {
-  top: 12px; right: 12px; bottom: 12px;
-  width: min(300px, calc(100vw - 24px));
-  border: 0; border-radius: 26px;
+  top: 0; right: 0; bottom: 0;          /* altura toda, colado na borda direita */
+  width: min(320px, 86vw);
+  border: 0; border-radius: 26px 0 0 26px;
   background: none; box-shadow: none;
   clip-path: none;
-  transform: translateX(calc(100% + 24px));
+  transform: translateX(calc(100% + 8px));
   visibility: hidden;
   transition: transform 0.5s var(--ease), visibility 0s 0.5s;
 }
 .menu.glass.is-open { transform: none; visibility: visible; transition: transform 0.5s var(--ease); }
-.menu.glass .menu__head { height: 58px; padding: 0 14px 0 20px; color: var(--white); }
+.menu.glass .menu__head { height: var(--header-h); padding: 0 14px 0 20px; color: var(--white); }
+.menu.glass .menu__head .x-btn { border-radius: 50%; }
+.menu.glass .menu__head .x-btn:hover { color: var(--white); filter: none; background: rgba(255, 255, 255, 0.1); }
+
+/* ícone do menu: vira "X" só com o menu aberto (não no hover), girando no centro de cada linha */
+.hud [data-menu] .ic-menu line { transform-box: fill-box; transform-origin: center; }
+.hud [data-menu]:is(:hover, :focus-visible):not([aria-expanded="true"]) .ic-menu line { transform: none; opacity: 1; }
 .menu.glass .menu__list a { color: var(--white); }
 .menu.glass .menu__list a:hover { background: rgba(255, 255, 255, 0.1); }
 .menu.glass .menu__foot { padding: 18px 20px; }
@@ -346,3 +352,60 @@ html, body { overflow-x: clip; }
 .avatar[data-status="away"] ~ .id__text .dot { background: #f5b301; border: 0; animation: none; }
 .avatar[data-status="busy"] ~ .id__text .dot { background: #f04747; animation: none; }
 @keyframes dot-blink { 50% { opacity: 0.25; box-shadow: none; } }
+
+/* ==========================================================================
+   Logo BoxCodes: a caixa abre no hover
+   ========================================================================== */
+/* ---------------- logo: as duas abas da tampa (divididas pela faixa) abrem no hover ----------------
+   Cada aba gira na própria dobradiça como em 3D, projetada na mesma isometria do ícone (bordas a ~30°):
+   a de trás (presa na borda de trás) abre ~80° para cima/esquerda; a da frente (presa na borda da
+   frente) abre ~115° para cima/direita. O ângulo é animado via @property; sem suporte, usa a versão simples. */
+.brand-box { flex: none; width: 30px; height: 30px; overflow: visible; color: #fafafa; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.brand-box use { fill: currentColor; stroke: currentColor; stroke-width: 1.064; }
+.brand-box .bx-under { fill: #050505; }
+.brand-box .bx-flap { transform-box: view-box; transition: transform 0.6s cubic-bezier(0.34, 1.36, 0.64, 1); }
+.brand-box .bx-flap--back { transform-origin: 7.16px 13.09px; }   /* borda de trás (esquerda) */
+.brand-box .bx-flap--front { transform-origin: 28px 28.34px; }    /* borda da frente (direita) */
+.brand-box .bx-glow { fill: rgba(255, 255, 255, 0.9); opacity: 0; transition: opacity 0.2s ease; }
+.brand:is(:hover, :focus-visible) .brand-box { transform: translateY(-1px); }
+.brand:is(:hover, :focus-visible) .bx-flap--back { transform: rotate(-29.6deg) scaleY(-0.8) rotate(29.6deg); }
+.brand:is(:hover, :focus-visible) .bx-flap--front { transform: matrix(0.2887, 0.1171, -1.2521, 1.2061, 0, 0); }
+.brand:is(:hover, :focus-visible) .bx-glow { opacity: 0.42; transition: opacity 0.45s ease 0.12s; }
+
+@property --bx-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@supports (width: calc(1px * cos(0deg))) {
+  .brand-box .bx-flap {
+    /* fecha rápido e sem quicar */
+    transition: --bx-a 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+    /* gira a aba em torno da dobradiça (eixo X da isometria); --bx-s escolhe o lado */
+    transform: matrix(
+      calc((1 + cos(var(--bx-a))) / 2),
+      calc((0.4939 * (cos(var(--bx-a)) - 1) + var(--bx-s) * sin(var(--bx-a))) / 1.739),
+      calc(0.8695 * (cos(var(--bx-a)) - 1) / 0.9878),
+      calc((1 + cos(var(--bx-a))) / 2 + var(--bx-s) * sin(var(--bx-a)) / 0.9878),
+      0, 0);
+  }
+  .brand-box .bx-flap--back { --bx-s: -1; }
+  .brand-box .bx-flap--front { --bx-s: 1; transition-delay: 0.04s; }
+  /* abre com mola: passa um pouco do ponto e assenta; a da frente vai logo depois da de trás */
+  .brand:is(:hover, :focus-visible) .bx-flap { transition: --bx-a 0.75s cubic-bezier(0.34, 1.4, 0.5, 1); }
+  .brand:is(:hover, :focus-visible) .bx-flap--back { --bx-a: 80deg; transform: matrix(
+      calc((1 + cos(var(--bx-a))) / 2),
+      calc((0.4939 * (cos(var(--bx-a)) - 1) + var(--bx-s) * sin(var(--bx-a))) / 1.739),
+      calc(0.8695 * (cos(var(--bx-a)) - 1) / 0.9878),
+      calc((1 + cos(var(--bx-a))) / 2 + var(--bx-s) * sin(var(--bx-a)) / 0.9878),
+      0, 0); }
+  .brand:is(:hover, :focus-visible) .bx-flap--front { --bx-a: 115deg; transition-delay: 0.07s; transform: matrix(
+      calc((1 + cos(var(--bx-a))) / 2),
+      calc((0.4939 * (cos(var(--bx-a)) - 1) + var(--bx-s) * sin(var(--bx-a))) / 1.739),
+      calc(0.8695 * (cos(var(--bx-a)) - 1) / 0.9878),
+      calc((1 + cos(var(--bx-a))) / 2 + var(--bx-s) * sin(var(--bx-a)) / 0.9878),
+      0, 0); }
+}
+
+/* ==========================================================================
+   Papel de parede em imagem e pré-visualização dentro do painel
+   ========================================================================== */
+.bg__img { position: absolute; inset: 0; background: center / cover no-repeat; filter: brightness(0.55); }
+html.is-preview a { cursor: default; }
+html.is-preview .hud { pointer-events: none; }
